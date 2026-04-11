@@ -1,0 +1,352 @@
+[
+    {
+        "id": "347ee9d6e978bce0",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "9d33e2756c5beee4",
+        "type": "http in",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "url": "leituraUFPA",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 120,
+        "y": 40,
+        "wires": [
+            [
+                "60c877077b657d10"
+            ]
+        ]
+    },
+    {
+        "id": "1701268cb8c68baf",
+        "type": "http response",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 530,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "60c877077b657d10",
+        "type": "cloudantplus in",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "cloudant": "2e72f1954481c00e",
+        "database": "dbhackaprojufpa",
+        "service": "_ext_",
+        "search": "_all_",
+        "design": "",
+        "index": "",
+        "x": 370,
+        "y": 40,
+        "wires": [
+            [
+                "1701268cb8c68baf"
+            ]
+        ]
+    },
+    {
+        "id": "0b1f6df85fe9ca11",
+        "type": "http in",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "url": "envioUFPA",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 130,
+        "y": 140,
+        "wires": [
+            [
+                "532d4bbbba084847"
+            ]
+        ]
+    },
+    {
+        "id": "f8685e4c7fe2eb55",
+        "type": "http response",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 790,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "2677520338b1d5e6",
+        "type": "cloudantplus out",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "cloudant": "2e72f1954481c00e",
+        "database": "dbhackaprojufpa",
+        "service": "_ext_",
+        "payonly": true,
+        "operation": "insert",
+        "x": 610,
+        "y": 140,
+        "wires": [
+            [
+                "f8685e4c7fe2eb55"
+            ]
+        ]
+    },
+    {
+        "id": "2766f7af249a06ca",
+        "type": "http in",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "url": "atualizaUFPA",
+        "method": "put",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 130,
+        "y": 240,
+        "wires": [
+            [
+                "0d820edd44f18331"
+            ]
+        ]
+    },
+    {
+        "id": "1c624af8e7dfb313",
+        "type": "http response",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 790,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "4d7f93c8ad2004b7",
+        "type": "cloudantplus out",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "cloudant": "2e72f1954481c00e",
+        "database": "dbhackaprojufpa",
+        "service": "_ext_",
+        "payonly": true,
+        "operation": "insert",
+        "x": 590,
+        "y": 240,
+        "wires": [
+            [
+                "1c624af8e7dfb313"
+            ]
+        ]
+    },
+    {
+        "id": "da7c61b54a9e85ee",
+        "type": "http in",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "url": "deletaUFPA",
+        "method": "delete",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 130,
+        "y": 340,
+        "wires": [
+            [
+                "58f05ec78fc0c5ba"
+            ]
+        ]
+    },
+    {
+        "id": "e026779b414586c0",
+        "type": "http response",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 790,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "1e45b7d8cf4a49fe",
+        "type": "cloudantplus out",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "cloudant": "2e72f1954481c00e",
+        "database": "dbhackaprojufpa",
+        "service": "_ext_",
+        "payonly": true,
+        "operation": "delete",
+        "x": 610,
+        "y": 340,
+        "wires": [
+            [
+                "e026779b414586c0"
+            ]
+        ]
+    },
+    {
+        "id": "532d4bbbba084847",
+        "type": "switch",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "istype",
+                "v": "array",
+                "vt": "array"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 290,
+        "y": 140,
+        "wires": [
+            [
+                "8907f6e87c173671"
+            ],
+            [
+                "2677520338b1d5e6"
+            ]
+        ]
+    },
+    {
+        "id": "8907f6e87c173671",
+        "type": "split",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "x": 430,
+        "y": 100,
+        "wires": [
+            [
+                "2677520338b1d5e6"
+            ]
+        ]
+    },
+    {
+        "id": "58f05ec78fc0c5ba",
+        "type": "switch",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "istype",
+                "v": "array",
+                "vt": "array"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 310,
+        "y": 340,
+        "wires": [
+            [
+                "4bfcf0caa8a8567d"
+            ],
+            [
+                "1e45b7d8cf4a49fe"
+            ]
+        ]
+    },
+    {
+        "id": "4bfcf0caa8a8567d",
+        "type": "split",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "x": 450,
+        "y": 300,
+        "wires": [
+            [
+                "1e45b7d8cf4a49fe"
+            ]
+        ]
+    },
+    {
+        "id": "0d820edd44f18331",
+        "type": "switch",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "istype",
+                "v": "array",
+                "vt": "array"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 290,
+        "y": 240,
+        "wires": [
+            [
+                "7e3569b375a9abdd"
+            ],
+            [
+                "4d7f93c8ad2004b7"
+            ]
+        ]
+    },
+    {
+        "id": "7e3569b375a9abdd",
+        "type": "split",
+        "z": "347ee9d6e978bce0",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "x": 430,
+        "y": 200,
+        "wires": [
+            [
+                "4d7f93c8ad2004b7"
+            ]
+        ]
+    },
+    {
+        "id": "2e72f1954481c00e",
+        "type": "cloudantplus",
+        "host": "https://f1c0dcf9-5075-4061-a1f8-2f4ca596058a-bluemix.cloudantnosqldb.appdomain.cloud",
+        "name": "HackaUFPA",
+        "useapikey": true
+    }
+]
