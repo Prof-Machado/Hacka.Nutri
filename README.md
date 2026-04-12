@@ -1,8 +1,15 @@
 ---
 
-#       HACKA.NUTRI
+# HACKA.NUTRI
+
+<p align="center">
+  <img src="https://readme-typing-svg.herokuapp.com?size=30&duration=3000&color=0A66C2&center=true&vCenter=true&width=900&lines=HackaTruck+MakerSpace;Swift+iOS+%7C+AI+%7C+Cloud+%7C+IoT;Applied+Technology+for+Health"/>
+</p>
+
 
 > ###  O **HACKA.NUTRI** é um Projeto desenvolvido em contexto de hackathon com foco em inovação na área da saúde.
+---
+
 <p align="center">
 
 <!-- PROJETO -->
@@ -23,6 +30,10 @@
 <img src="https://img.shields.io/badge/iOS%20App-Swift-black?style=for-the-badge&logo=apple" />
 <img src="https://img.shields.io/badge/Backend-Node--RED-red?style=for-the-badge&logo=nodered" />
 <img src="https://img.shields.io/badge/AI-Cloud%20Gemini-blueviolet?style=for-the-badge" />
+<img src="https://img.shields.io/badge/IBM%20Cloud-Services-blue?style=for-the-badge&logo=ibm" />
+<img src="https://img.shields.io/badge/Cloudant-Database-lightgrey?style=for-the-badge" />
+<img src="https://img.shields.io/badge/IoT-Sensors-green?style=for-the-badge" />
+<img src="https://img.shields.io/badge/AI-Machine%20Learning-purple?style=for-the-badge" />
 
 <br>
 
@@ -65,12 +76,12 @@ git clone https://github.com/SEU-USUARIO/SEU-REPO.git
 
 ##  Roadmap
 
-* [x] Ideia inicial
-* [x] Estrutura do projeto
-* [ ] Implementação completa
-* [ ] Integração com API
-* [ ] Sistema de login
-* [ ] Deploy final
+- [x] Definição do problema  
+- [x] Ideação da solução  
+- [x] Protótipo inicial  
+- [ ] Integração completa com serviços  
+- [ ] Refinamento da aplicação  
+- [ ] Deploy  
 
 ---
 
@@ -96,7 +107,3 @@ Se você gostou:
 ```
 
 ---
-
-## 💡 Observações Finais
-
-> Este projeto representa uma iniciativa de inovação tecnológica aplicada à saúde e nutrição, com potencial de expansão e impacto social.
