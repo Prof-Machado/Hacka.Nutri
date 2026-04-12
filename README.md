@@ -1,6 +1,6 @@
 ---
 
-# HACKA.NUTRI
+# **HACKA.NUTRI**
 
 <p align="center">
   <img src="https://readme-typing-svg.herokuapp.com?size=30&duration=3000&color=0A66C2&center=true&vCenter=true&width=900&lines=HackaTruck+MakerSpace;Swift+iOS+%7C+AI+%7C+Cloud+%7C+IoT;Applied+Technology+for+Health"/>
@@ -64,14 +64,31 @@
 
 ```bash
 📁 HACKA.NUTRI
-├── 📁 assets
-├── 📁 src
-│   ├── index.html
-│   ├── styles.css
-│   └── script.js
-├── 📁 docs
-├── README.md
-└── LICENSE
+├── 📁 ProjetoHackaNutri.xcodeproj
+├── 📁 projeto.xcworkspace
+│   └── xcshareddata/
+│       └── swiftpm/
+│           └── Package.resolved
+│
+├── 📁 ProjetoHackaNutri
+│   ├── 📁 Assets.xcassets
+│   ├── APIKEY.swift
+│   ├── Gemini.swift
+│   ├── Service.swift
+│   │
+│   ├── ProjetoHackaNutriApp.swift
+│   ├── ContentView.swift
+│   │
+│   ├── AnamneseView.swift
+│   ├── CadastroAnamneseView.swift
+│   ├── FormPacienteView.swift
+│   ├── PacienteView.swift
+│   │
+│   ├── ObservableObject.swift
+│   └── Info.plist
+│
+├── LICENSE
+└── README.md
 ```
 
 ### 📥 Clone o repositório
