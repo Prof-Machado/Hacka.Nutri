@@ -7,7 +7,7 @@
 </p>
 
 
-> ###  O **HACKA.NUTRI** é um Projeto desenvolvido em contexto de hackathon com foco em inovação na área da saúde.
+> ###  O **HACKA.NUTRI** é um protótipo de App na área da saúde entregue como Projeto final desenvolvido no programa HackaTruck MakerSpace em contexto de hackathon com foco em inovação.
 ---
 
 <p align="center">
@@ -52,6 +52,13 @@
 </p>
 
 ---
+<p align="center">
+
+<img src="https://skillicons.dev/icons?i=swift,apple,xcode,nodejs,ibm,git,github" />
+
+</p>
+
+---
 
 ## 📂 Estrutura do Projeto
 
@@ -84,6 +91,7 @@ git clone https://github.com/SEU-USUARIO/SEU-REPO.git
 - [ ] Deploy  
 
 ---
+### EQUIPE
 
 <p align="center">
 
