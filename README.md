@@ -94,7 +94,7 @@
 ### 📥 Clone o repositório
 
 ```bash
-git clone https://github.com/SEU-USUARIO/SEU-REPO.git
+git clone https://github.com/Prof-Machado/Hacka.Nutri.git
 ```
 
 
