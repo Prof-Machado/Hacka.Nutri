@@ -137,13 +137,14 @@ Se você gostou:
 
 ## Repositórios
 
-| Tema | Repositório | O que é |
+| Área | Repositório | Descrição |
 |---|---|---|
-| Site | [linkstree](https://github.com/Prof-Machado/linkstree) | LinkTree + Portfólio · OEFCI, ISS, KUBRIK |
-| Posts do LinkedIn | [math-physics-code-plots](https://github.com/Prof-Machado/math-physics-code-plots) | Códigos curtos + gráfico · ter/qui |
-| Posts do LinkedIn | [math-physics-js-animations](https://github.com/Prof-Machado/math-physics-js-animations) | Animações HTML/CSS/JS · sáb |
-| Posts do LinkedIn | [physics-chemeng-simulations-tables](https://github.com/Prof-Machado/physics-chemeng-simulations-tables) | Simulações + tabela · dom |
-| Física e matemática computacional | [OCTAVE_CODES-PHYSICS](https://github.com/Prof-Machado/OCTAVE_CODES-PHYSICS) | Métodos numéricos em Octave · UFPA |
-| Física e matemática computacional | [MATHEMATICA_CODES_FUNCTIONS](https://github.com/Prof-Machado/MATHEMATICA_CODES_FUNCTIONS) | Funções em Wolfram Mathematica |
-| HackaTruck MakerSpace | [Desafios-HackaTruck-MakerSpace](https://github.com/Prof-Machado/Desafios-HackaTruck-MakerSpace) | Aulas e desafios Swift |
-| HackaTruck MakerSpace | **Hacka.Nutri** (este) | App de saúde · Swift, IA, IoT |
+| Site e portfólio | [LINKSTREE](https://github.com/Prof-Machado/linkstree) | Site pessoal com os projetos OEFCI, ISS e KUBRIK |
+| Física básica | [MOYSES-FISICA-1](https://github.com/Prof-Machado/MOYSES-FISICA-1) | Soluções do Curso de Física Básica 1 (Mecânica) |
+| Física e matemática | [MATH-PHYSICS-CODE-PLOTS](https://github.com/Prof-Machado/MATH-PHYSICS-CODE-PLOTS) | Problemas resolvidos com código e gráfico |
+| Física e matemática | [MATH-PHYSICS-JS-ANIMATIONS](https://github.com/Prof-Machado/MATH-PHYSICS-JS-ANIMATIONS) | Animações em HTML, CSS e JavaScript |
+| Física e engenharia química | [PHYSICS-CHEMENG-SIMULATIONS-TABLES](https://github.com/Prof-Machado/PHYSICS-CHEMENG-SIMULATIONS-TABLES) | Simulações com animação e tabela de resultados |
+| Física computacional | [OCTAVE_CODES-PHYSICS](https://github.com/Prof-Machado/OCTAVE_CODES-PHYSICS) | Métodos numéricos em Octave |
+| Física computacional | [MATHEMATICA_CODES_FUNCTIONS](https://github.com/Prof-Machado/MATHEMATICA_CODES_FUNCTIONS) | Funções em Wolfram Mathematica |
+| HackaTruck MakerSpace | [Desafios-HackaTruck-MakerSpace](https://github.com/Prof-Machado/Desafios-HackaTruck-MakerSpace) | Aulas e desafios em Swift |
+| HackaTruck MakerSpace | **Hacka.Nutri** (este) | Aplicativo de saúde em Swift |
