@@ -1,5 +1,3 @@
----
-
 # **HACKA.NUTRI**
 
 <p align="center">
@@ -131,7 +129,6 @@ Se você gostou:
 🛠️ Contribua
 ```
 
----
 <!-- REPOS -->
 ---
 
