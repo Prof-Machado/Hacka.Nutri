@@ -1,0 +1,24 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # O nome do scheme abaixo foi lido do próprio projeto (xcschememanagement.plist).
+      # Se o Xcode mostrar outro nome, ajuste aqui.
+      - name: Build (iphonesimulator)
+        run: |
+          xcodebuild -project ProjetoHackaNutri.xcodeproj \
+            -scheme ProjetoHackaNutri \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            build
