@@ -8,6 +8,14 @@
 import Foundation
 import Combine
 
+// NOTA: este arquivo reúne os modelos de dados (Paciente, Anammnese) e o ViewModel
+// (classe ViewModel) num único arquivo. Mantido assim para não alterar a estrutura
+// herdada do hackathon; ao evoluir o projeto, considere separar em
+// Models/Paciente.swift, Models/Anammnese.swift e ViewModels/ViewModel.swift.
+
+/// Paciente cadastrado no backend (Cloudant via Node-RED). `id`/`rev` seguem a
+/// convenção do CouchDB/Cloudant (`_id`/`_rev`) e cada paciente acumula seu
+/// histórico de anamneses em `listaAnamnese`.
 struct Paciente: Codable, Identifiable {
 
     var id: String? = nil
@@ -40,6 +48,8 @@ struct Paciente: Codable, Identifiable {
 
 }
 
+/// Registro de uma anamnese individual: antropometria, hábitos e, em `resultado`,
+/// o diagnóstico sugerido pela IA (Gemini) para aquela consulta.
 struct Anammnese: Codable, Hashable{
     var data:String = ""
     var idade:String = ""
@@ -57,11 +67,16 @@ struct Anammnese: Codable, Hashable{
     var resultado: String = ""
 }
 
+/// Ponte entre as views e o `Service` (API Node-RED): mantém a lista de pacientes
+/// publicada para a UI e expõe as operações de buscar e salvar/atualizar paciente.
 class ViewModel: ObservableObject{
     @Published var pacientes: [Paciente] = []
     private let service = Service()
     private var cancellables = Set<AnyCancellable>()
-    
+
+    /// Busca a lista completa de pacientes no endpoint Node-RED e publica em `pacientes`.
+    /// ATENÇÃO: URL aponta para um IP fixo de rede local (192.168.128.24) — só funciona
+    /// com o Node-RED rodando nessa mesma rede; não é um endereço público/estável.
     func fetch(){
         //http://192.168.128.222:1880/leituraUFPA
         guard let url = URL(string: "http://192.168.128.24:1880/leituraUFPA") else {
@@ -74,6 +89,8 @@ class ViewModel: ObservableObject{
             }
             .store(in: &cancellables)
     }
+    /// Cria (`novo == true`, POST) ou atualiza (PUT) um paciente no backend e,
+    /// ao receber sucesso, acrescenta o resultado na lista local `pacientes`.
     func atualizaPaciente(paciente: Paciente, novo: Bool) {
         //let url = novo ? "http://192.168.128.222:1880/envioUFPA" : "http://192.168.128.222:1880/atualizaUFPA"
         let url = novo ? "http://192.168.128.24:1880/envioUFPA" : "http://192.168.128.24:1880/atualizaUFPA"

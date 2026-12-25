@@ -58,41 +58,87 @@
 
 ---
 
+## 📱 O que o app faz
+
+O **Hacka.Nutri** é um app iOS (SwiftUI) de apoio ao nutricionista: ele cadastra pacientes, registra
+anamneses (antropometria, hábitos, histórico) e usa a IA do **Google Gemini** para sugerir um
+diagnóstico nutricional a partir desses dados. Fluxo de telas:
+
+1. **Pacientes** (`ContentView`) — lista os pacientes já cadastrados e permite criar um novo.
+2. **Novo Paciente** (`FormPacienteView`) — formulário com nome, sexo e e-mail.
+3. **Nova Anamnese** (`CadastroAnamneseView`) — coleta peso, altura, hábitos, objetivos etc.,
+   calcula o IMC localmente e tem um botão "Gerar diagnóstico" que envia os dados ao Gemini.
+4. **Perfil do Paciente** (`PacienteView`) — dados do paciente e histórico de anamneses.
+5. **Detalhes da Anamnese** (`AnamneseView`) — leitura de uma anamnese já salva, com o diagnóstico sugerido.
+
+O backend (fora deste repositório) é um flow **Node-RED** (`flows_NodeRed.json`, nesta raiz) que
+expõe os endpoints REST (`leituraUFPA`, `envioUFPA`, `atualizaUFPA`) usados por `Service.swift`,
+persistindo os pacientes num banco **Cloudant** na IBM Cloud.
+
+> ⚠️ **Aviso de segurança**: o `Info.plist` deste projeto chegou a ter, em texto puro, uma chave de API
+> do Google Gemini (`API_KEY`) publicada neste repositório público. O valor foi removido do arquivo atual,
+> mas essa chave antiga deve ser considerada comprometida — **revogue/rotacione no Google Cloud Console**
+> se ainda não fez isso. Ela continua recuperável em commits antigos deste histórico até uma reescrita de
+> histórico (não feita aqui). Pra rodar localmente, preencha `API_KEY` no `Info.plist` com uma chave nova,
+> sem commitar o valor — idealmente via um `.xcconfig` fora do controle de versão. Ver comentário
+> em `ProjetoHackaNutri/Services/APIKEY.swift`.
+
+> ⚠️ **Rede local**: as URLs em `ViewModels/ObservableObject.swift` (`http://192.168.128.24:1880/...`)
+> apontam para um IP fixo de rede local do Node-RED — o app só funciona se o dispositivo/simulador
+> estiver na mesma rede que esse servidor.
+
+## 🛠️ Como abrir no Xcode e rodar
+
+```bash
+git clone https://github.com/Prof-Machado/Hacka.Nutri.git
+cd Hacka.Nutri
+open ProjetoHackaNutri.xcodeproj
+```
+
+1. O Xcode resolve a dependência SwiftPM `generative-ai-swift` (Package.resolved) automaticamente.
+2. Selecione o scheme **ProjetoHackaNutri** e um simulador de iPhone como destino.
+3. `Cmd+R` para rodar. O app exige o backend Node-RED acessível na rede (ver aviso acima) para
+   listar/salvar pacientes e gerar diagnóstico.
+4. Build por linha de comando (o mesmo usado pela Action de CI):
+   ```bash
+   xcodebuild -project ProjetoHackaNutri.xcodeproj -scheme ProjetoHackaNutri \
+     -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' build
+   ```
+
 ## 📂 Estrutura do Projeto
 
 ```bash
 📁 HACKA.NUTRI
 ├── 📁 ProjetoHackaNutri.xcodeproj
-├── 📁 projeto.xcworkspace
 │   └── xcshareddata/
-│       └── swiftpm/
-│           └── Package.resolved
+│       ├── swiftpm/Package.resolved
+│       └── xcschemes/ProjetoHackaNutri.xcscheme   # scheme compartilhado (CI depende dele)
 │
 ├── 📁 ProjetoHackaNutri
-│   ├── 📁 Assets.xcassets
-│   ├── APIKEY.swift
-│   ├── Gemini.swift
-│   ├── Service.swift
+│   ├── ProjetoHackaNutriApp.swift     # ponto de entrada (@main)
+│   ├── Info.plist
 │   │
-│   ├── ProjetoHackaNutriApp.swift
-│   ├── ContentView.swift
+│   ├── 📁 Views/                      # telas SwiftUI
+│   │   ├── ContentView.swift
+│   │   ├── FormPacienteView.swift
+│   │   ├── CadastroAnamneseView.swift
+│   │   ├── PacienteView.swift
+│   │   └── AnamneseView.swift
 │   │
-│   ├── AnamneseView.swift
-│   ├── CadastroAnamneseView.swift
-│   ├── FormPacienteView.swift
-│   ├── PacienteView.swift
+│   ├── 📁 ViewModels/                 # estado observável + modelos de dados
+│   │   └── ObservableObject.swift     # Paciente, Anammnese, ViewModel
 │   │
-│   ├── ObservableObject.swift
-│   └── Info.plist
+│   ├── 📁 Services/                   # rede e integração com IA
+│   │   ├── Service.swift              # chamadas HTTP (Node-RED)
+│   │   ├── Gemini.swift               # cliente do Google Gemini
+│   │   └── APIKEY.swift               # leitura da chave do Info.plist
+│   │
+│   └── 📁 Resources/
+│       └── Assets.xcassets            # AppIcon, AccentColor
 │
+├── flows_NodeRed.json      # flow do backend (Node-RED)
 ├── LICENSE
 └── README.md
-```
-
-### 📥 Clone o repositório
-
-```bash
-git clone https://github.com/Prof-Machado/Hacka.Nutri.git
 ```
 
 

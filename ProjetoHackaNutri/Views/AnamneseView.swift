@@ -1,7 +1,9 @@
 import SwiftUI
 
+/// Tela de detalhes (somente leitura) de uma anamnese já registrada, incluindo
+/// o diagnóstico sugerido pela IA no bloco "Resultado".
 struct AnamneseView: View {
-    
+
     @State var anamneseLocal: Anammnese
     
     var body: some View {
@@ -69,6 +71,7 @@ struct AnamneseView: View {
 }
 
 // COMPONENTE DE CARD
+/// Cartão com título em destaque e conteúdo livre, reaproveitado em cada seção da anamnese.
 func sectionCard<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
     VStack(alignment: .leading, spacing: 10) {
         Text(title)
@@ -84,6 +87,7 @@ func sectionCard<Content: View>(title: String, @ViewBuilder content: () -> Conte
 }
 
 // COMPONENTE DE LINHA
+/// Linha "rótulo + valor" usada dentro dos `sectionCard` desta tela.
 func infoRow(title: String, value: String) -> some View {
     HStack {
         Text(title)

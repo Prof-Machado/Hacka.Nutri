@@ -1,9 +1,12 @@
 import SwiftUI
 
+/// Formulário de cadastro de um novo paciente (nome, sexo, e-mail).
+/// Ao preencher os campos obrigatórios, habilita o avanço para a primeira anamnese.
 struct FormPacienteView: View {
-    
+
     @State var novoPaciente = Paciente()
-    
+
+    /// Verdadeiro enquanto algum campo obrigatório do paciente estiver vazio.
     var check: Bool {
             return novoPaciente.nome.isEmpty || novoPaciente.sexo.isEmpty || novoPaciente.email.isEmpty
         }

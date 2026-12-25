@@ -1,7 +1,9 @@
 import SwiftUI
 
+/// Perfil do paciente: mostra os dados cadastrais e o histórico de anamneses já registradas,
+/// com atalho para iniciar uma nova anamnese.
 struct PacienteView: View {
-    
+
     @State var pacienteLocal: Paciente
     
     var body: some View {
@@ -95,6 +97,7 @@ struct PacienteView: View {
 }
 
 // COMPONENTE REUTILIZÁVEL
+/// Linha "ícone + rótulo + valor" usada nos cartões de informação do paciente.
 func infoRow(icon: String, title: String, value: String) -> some View {
     HStack {
         Image(systemName: icon)

@@ -8,6 +8,10 @@
 import Foundation
 import GoogleGenerativeAI
 
+/// Cliente da IA (Google Gemini, via SDK `generative-ai-swift`) responsável por
+/// transformar os dados de uma anamnese num rascunho de diagnóstico nutricional.
+/// A chave de API vem de `APIKEY.default` (lida do Info.plist) — ver aviso de
+/// segurança no README sobre essa chave.
 class Gemini {
     // REGRAS DE COMO O MODELO DEVE SE COMPORTAR
     let rules = ModelContent(
@@ -18,6 +22,9 @@ class Gemini {
     lazy var model = GenerativeModel(name: "gemini-2.5-flash", apiKey: APIKEY.default, systemInstruction: rules)
     
     // FUNCAO QUE MANDA PARA O GEMINI O QUE FOI DIGITADO
+    /// Serializa o paciente (com a anamnese atual) em JSON e pede ao Gemini um
+    /// diagnóstico no formato definido em `rules`. Retorna uma mensagem de erro
+    /// amigável (em vez de lançar) caso a codificação ou a chamada falhem.
     func sendMsg(pacienteObj: Paciente) async -> String {
         // tenta mandar pergunta pro gemini
         do {

@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Ponto de entrada do app: abre direto na lista de pacientes (`ContentView`).
 @main
 struct ProjetoHackaNutriApp: App {
     var body: some Scene {

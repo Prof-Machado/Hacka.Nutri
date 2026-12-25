@@ -8,13 +8,17 @@
 import Foundation
 import Combine
 
+/// Camada de rede: chamadas HTTP (via Combine/URLSession) para a API REST exposta
+/// pelo flow Node-RED do backend (ver `flows_NodeRed.json` na raiz do repositório).
 struct Service{
+    /// GET: busca a lista de pacientes já cadastrados.
     func fetchPaciente(url: URL) -> AnyPublisher<[Paciente], Error>{
         return URLSession.shared.dataTaskPublisher(for: url)
             .map(\.data)
             .decode(type: [Paciente].self, decoder: JSONDecoder())
             .eraseToAnyPublisher()
     }
+    /// POST/PUT: envia um paciente (novo ou atualizado) conforme `method`.
     func putPaciente(url: URL, body: Paciente, method: String) -> AnyPublisher<Paciente, Error> {
                 var request = URLRequest(url: url)
                 request.httpMethod = method

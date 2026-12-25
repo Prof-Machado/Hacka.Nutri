@@ -1,7 +1,9 @@
 import SwiftUI
 
+/// Tela inicial: lista os pacientes cadastrados e dá acesso ao cadastro de um novo paciente.
+/// Busca a lista do backend (Node-RED/Cloudant) assim que a view aparece em tela.
 struct ContentView: View {
-    
+
     @StateObject var viewModel = ViewModel()
     
     var body: some View {

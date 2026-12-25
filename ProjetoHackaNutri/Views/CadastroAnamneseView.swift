@@ -1,7 +1,10 @@
 import SwiftUI
 
+/// Formulário de anamnese de um paciente: coleta dados antropométricos e de hábitos,
+/// calcula o IMC localmente e envia o conjunto para a IA (Gemini) gerar um diagnóstico
+/// sugerido antes de salvar a anamnese no backend.
 struct CadastroAnamneseView: View {
-    
+
     @State var pacienteLocal: Paciente
     
     
@@ -16,6 +19,7 @@ struct CadastroAnamneseView: View {
     
     @State var loading = false
     
+    /// Calcula o IMC (kg/m²) e devolve o valor formatado junto da classificação OMS.
     func calcularIMC(peso: Double, altura: Double) -> String {
         // Validação básica para evitar divisão por zero
         guard altura > 0 else {
@@ -42,6 +46,7 @@ struct CadastroAnamneseView: View {
         
         return "IMC: \(imcFormatado) - Classificação: \(classificacao)"
     }
+    /// Converte os campos de texto (peso/altura) para `Double` com segurança e delega o cálculo do IMC.
     func executarCalculo(peso: String, altura: String) -> String{
         var resultadoTexto = ""
         // Converte Strings para Double com segurança
@@ -57,6 +62,7 @@ struct CadastroAnamneseView: View {
     }
     
     @State var imcLocal = ""
+    /// Verdadeiro quando todos os campos obrigatórios da anamnese foram preenchidos.
     var formularioEstaValido: Bool {
         !anamneseLocal.idade.isEmpty &&
         !anamneseLocal.profissao.isEmpty &&
