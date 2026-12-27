@@ -75,13 +75,8 @@ O backend (fora deste repositório) é um flow **Node-RED** (`flows_NodeRed.json
 expõe os endpoints REST (`leituraUFPA`, `envioUFPA`, `atualizaUFPA`) usados por `Service.swift`,
 persistindo os pacientes num banco **Cloudant** na IBM Cloud.
 
-> ⚠️ **Aviso de segurança**: o `Info.plist` deste projeto chegou a ter, em texto puro, uma chave de API
-> do Google Gemini (`API_KEY`) publicada neste repositório público. O valor foi removido do arquivo atual,
-> mas essa chave antiga deve ser considerada comprometida — **revogue/rotacione no Google Cloud Console**
-> se ainda não fez isso. Ela continua recuperável em commits antigos deste histórico até uma reescrita de
-> histórico (não feita aqui). Pra rodar localmente, preencha `API_KEY` no `Info.plist` com uma chave nova,
-> sem commitar o valor — idealmente via um `.xcconfig` fora do controle de versão. Ver comentário
-> em `ProjetoHackaNutri/Services/APIKEY.swift`.
+> 🔑 **Chave do Gemini**: para usar a IA, preencha `API_KEY` no `Info.plist` com a sua própria chave
+> do Google Gemini. Não faça commit desse valor.
 
 > ⚠️ **Rede local**: as URLs em `ViewModels/ObservableObject.swift` (`http://192.168.128.24:1880/...`)
 > apontam para um IP fixo de rede local do Node-RED — o app só funciona se o dispositivo/simulador
