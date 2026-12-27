@@ -37,4 +37,24 @@ struct Service{
                     .eraseToAnyPublisher()
 
             }
+
+    /// DELETE: remove um paciente do backend. O Node-RED (rota `deletaUFPA`,
+    /// operação `delete` do nó `cloudantplus out`) espera `_id` e `_rev` no
+    /// corpo — por isso envia o `Paciente` inteiro, igual ao PUT.
+    func deletaPaciente(url: URL, body: Paciente) -> AnyPublisher<Void, Error> {
+        var request = URLRequest(url: url)
+        request.httpMethod = "DELETE"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        do {
+            request.httpBody = try JSONEncoder().encode(body)
+        } catch {
+            return Fail(error: error).eraseToAnyPublisher()
+        }
+
+        return URLSession.shared.dataTaskPublisher(for: request)
+            .map { _ in () }
+            .mapError { $0 as Error }
+            .receive(on: DispatchQueue.main)
+            .eraseToAnyPublisher()
+    }
     }

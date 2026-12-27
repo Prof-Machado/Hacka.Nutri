@@ -106,7 +106,29 @@ class ViewModel: ObservableObject{
                     print("Erro ao postar: \(error.localizedDescription)")
                 }
             }, receiveValue: { pacienteAtualizado in
-                self.pacientes.append(pacienteAtualizado)
+                if let index = self.pacientes.firstIndex(where: { $0.id == pacienteAtualizado.id }) {
+                    self.pacientes[index] = pacienteAtualizado
+                } else {
+                    self.pacientes.append(pacienteAtualizado)
+                }
+            })
+            .store(in: &cancellables)
+    }
+
+    /// DELETE: remove o paciente no backend (rota `deletaUFPA`) e, ao confirmar,
+    /// tira também da lista local.
+    func excluiPaciente(paciente: Paciente) {
+        guard let url = URL(string: "http://192.168.128.24:1880/deletaUFPA") else {
+            return
+        }
+        service.deletaPaciente(url: url, body: paciente)
+            .receive(on: DispatchQueue.main)
+            .sink(receiveCompletion: { completion in
+                if case .failure(let error) = completion {
+                    print("Erro ao excluir: \(error.localizedDescription)")
+                }
+            }, receiveValue: { _ in
+                self.pacientes.removeAll { $0.id == paciente.id }
             })
             .store(in: &cancellables)
     }

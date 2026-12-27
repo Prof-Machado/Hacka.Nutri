@@ -191,7 +191,7 @@ struct CadastroAnamneseView: View {
                     anamneseLocal.imc = executarCalculo(peso: anamneseLocal.peso, altura: anamneseLocal.altura)
                     pacienteLocal.listaAnamnese.append(anamneseLocal)
                     
-                    viewModel.atualizaPaciente(paciente: pacienteLocal, novo: pacienteLocal.id == "")
+                    viewModel.atualizaPaciente(paciente: pacienteLocal, novo: pacienteLocal.id == nil)
                     irParaResultado = true
                 }) {
                     HStack {

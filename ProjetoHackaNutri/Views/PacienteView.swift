@@ -5,11 +5,15 @@ import SwiftUI
 struct PacienteView: View {
 
     @State var pacienteLocal: Paciente
-    
+
+    @StateObject var viewModel = ViewModel()
+    @State var mostraConfirmaExclusao = false
+    @State var irParaLista = false
+
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                
+
                 // HEADER (perfil)
                 VStack(spacing: 10) {
                     ZStack {
@@ -87,12 +91,55 @@ struct PacienteView: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+
+                // AÇÕES
+                HStack(spacing: 12) {
+                    NavigationLink(destination: FormPacienteView(pacienteExistente: pacienteLocal)) {
+                        HStack {
+                            Image(systemName: "pencil")
+                            Text("Editar")
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color.blue.opacity(0.1))
+                        .foregroundColor(.blue)
+                        .cornerRadius(12)
+                    }
+
+                    Button(role: .destructive) {
+                        mostraConfirmaExclusao = true
+                    } label: {
+                        HStack {
+                            Image(systemName: "trash")
+                            Text("Excluir")
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color.red.opacity(0.1))
+                        .foregroundColor(.red)
+                        .cornerRadius(12)
+                    }
+                }
             }
             .padding()
         }
         .background(Color(.systemGroupedBackground))
         .navigationTitle("Paciente")
         .navigationBarTitleDisplayMode(.inline)
+        .confirmationDialog(
+            "Excluir \(pacienteLocal.nome)? Essa ação não pode ser desfeita.",
+            isPresented: $mostraConfirmaExclusao,
+            titleVisibility: .visible
+        ) {
+            Button("Excluir", role: .destructive) {
+                viewModel.excluiPaciente(paciente: pacienteLocal)
+                irParaLista = true
+            }
+            Button("Cancelar", role: .cancel) {}
+        }
+        .navigationDestination(isPresented: $irParaLista) {
+            ContentView()
+        }
     }
 }
 
